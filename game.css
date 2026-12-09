@@ -1,0 +1,34 @@
+/* Tornillos y Tuercas: tablas, tornillos, cajas y bandeja */
+.board svg { width: 100%; height: 100%; display: block; touch-action: manipulation; overflow: visible }
+.screw { cursor: pointer }
+.screw .hit { fill: transparent }
+.screw.under { pointer-events: auto; cursor: default }
+.head circle { fill: var(--c); stroke: color-mix(in srgb, var(--c) 55%, #2A1A0A); stroke-width: .05 }
+.head .glyph { fill: rgba(255,255,255,.9) } .head .glyph.st { fill: none; stroke: rgba(255,255,255,.9); stroke-width: .045; stroke-linecap: round }
+.head.hid circle { fill: color-mix(in srgb, var(--muted) 70%, var(--cell)); stroke: var(--muted) }
+.head.hid text, .lock text { font: 800 .34px 'Baloo 2', sans-serif; text-anchor: middle; fill: #fff }
+.lock rect { fill: #F2B705; stroke: #8A5A00; stroke-width: .03 } .lock path { fill: none; stroke: #8A5A00; stroke-width: .05 }
+.lock text { font-size: .24px; fill: #4A3000 }
+/* tablas: madera y madera pintada, iguales en claro y oscuro */
+.plate { pointer-events: none } /* los toques llegan al tornillo de debajo, que avisa si está tapado */
+.plate rect { stroke: rgba(70, 40, 20, .55); stroke-width: .05 }
+.plate.t0 rect { fill: #E9C49A } .plate.t1 rect { fill: #D39B62 } .plate.t2 rect { fill: #A9CDEB } .plate.t3 rect { fill: #B9E2B0 } .plate.t4 rect { fill: #F4BCC8 } .plate.t5 rect { fill: #F5D98E }
+.plate.glass rect { fill: rgba(200, 235, 255, .32); stroke: rgba(150, 210, 240, .95); stroke-width: .06 }
+.plate .shine { stroke: rgba(255,255,255,.75); stroke-width: .07; stroke-linecap: round }
+.plate .hole { fill: rgba(50, 28, 12, .55) }
+/* cajas y bandeja */
+.box rect { fill: color-mix(in srgb, var(--c) 45%, var(--cell)); stroke: color-mix(in srgb, var(--c) 70%, var(--ink)); stroke-width: .05 }
+.box.empty { fill: none; stroke: var(--muted); stroke-width: .04; stroke-dasharray: .12 .1 }
+.box .slot, .traySlot { fill: color-mix(in srgb, var(--ink) 14%, var(--cell)); stroke: color-mix(in srgb, var(--ink) 25%, transparent); stroke-width: .03 }
+.trayBg { fill: var(--cell); stroke: color-mix(in srgb, var(--ink) 20%, transparent); stroke-width: .03 }
+.traySlot.extra { stroke: var(--gold); stroke-width: .06 }
+/* animaciones: solo transform y opacidad */
+.head[data-fly] { animation: fly .32s ease-out; transform-box: fill-box; transform-origin: center }
+@keyframes fly { from { transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)) scale(1.25) } }
+.box.arrive { animation: arrive .45s .15s ease-out backwards; transform-box: fill-box; transform-origin: center }
+@keyframes arrive { from { transform: translateY(-1.4px); opacity: 0 } }
+.leave { animation: leave .6s ease-in forwards; pointer-events: none }
+@keyframes leave { to { transform: translateY(-1.6px); opacity: 0 } }
+.fall { animation: fall .85s ease-in forwards; pointer-events: none; transform-box: fill-box; transform-origin: center }
+@keyframes fall { to { transform: translateY(7px) rotate(28deg); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .head[data-fly], .box.arrive, .leave, .fall { animation: none } .fall, .leave { display: none } }

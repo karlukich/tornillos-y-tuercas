@@ -1,0 +1,16 @@
+{
+  "name": "Tornillos y Tuercas",
+  "short_name": "Tornillos",
+  "description": "Saca los tornillos de colores y llévalos a su caja.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFE3D3",
+  "theme_color": "#C9772E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
