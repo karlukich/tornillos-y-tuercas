@@ -1,6 +1,6 @@
 {
-  "name": "Tornillos y Tuercas",
-  "short_name": "Tornillos",
+  "name": "El Taller de Tuerqui",
+  "short_name": "Tuerqui",
   "description": "Saca los tornillos de colores y llévalos a su caja.",
   "lang": "es",
   "start_url": "./",

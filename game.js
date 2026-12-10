@@ -83,7 +83,7 @@ function extra() {
 }
 
 return {
-  key: 'tornillos', title: 'Tornillos y Tuercas', logo: 'Tornillos<br>y Tuercas', tagline: 'Desmonta tabla a tabla, color a color',
+  key: 'tornillos', title: 'El Taller de Tuerqui', logo: 'El Taller<br>de Tuerqui', tagline: 'Desmonta tabla a tabla, color a color',
   worldLen: WORLD_LEN, dailyLevel: 140, firstTip: 'Toca un tornillo que se vea entero: irá a la caja de su color.',
   modeInfo: { facil: '3 huecos extra', medio: '2 huecos extra', dificil: '1 hueco extra' },
   actionLabel: 'Hueco extra', actionIcon: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
