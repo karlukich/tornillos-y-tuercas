@@ -5,7 +5,7 @@ const H = load(__dirname, load.preset('tornillos'));
 const tap = i => H.$('board').firstChild.dispatch('pointerup', { target: { closest: () => ({ dataset: { i } }) } });
 const E = n => H.eval(n), st = () => H.GAME.dbg();
 function win(level, daily) { H.play(level, daily); for (const i of st().solution.slice()) tap(i); return H.ended() && H.endTitle() }
-for (const l of [1, 31, 61, 91, 121, 151, 181, 211, 241, 271, 300, 301, 350]) { const t = win(l); chk(t === (l % 30 ? '¡Perfecto!' : '¡Mundo superado!') && JSON.parse(H.store['tornillos.p.Ana.stars'])[l] === 3, `ganar con 3 estrellas nivel ${l}: ${t}`) }
+for (const l of [1, 31, 61, 91, 121, 151, 181, 211, 241, 271, 300, 301, 350]) { const t = win(l); chk((l % 30 ? /Perfecto|Impecable|De diez|Bordado|Fantástico/.test(t) : t === '¡Mundo superado!') && JSON.parse(H.store['tornillos.p.Ana.stars'])[l] === 3, `ganar con 3 estrellas nivel ${l}: ${t}`) }
 chk(JSON.parse(H.store['tornillos.p.Ana.max']) === 351, 'max avanza');
 // hueco extra
 H.play(5); { const cap = st().trayCap, before = +H.$('hints').textContent; H.click('bAction');
