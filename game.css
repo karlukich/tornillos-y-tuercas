@@ -1,4 +1,4 @@
-/* Tornillos y Tuercas: tablas, tornillos, cajas y bandeja */
+/* El Taller de Tuerqui: tablas, tornillos, cajas y bandeja */
 .board svg { width: 100%; height: 100%; display: block; touch-action: manipulation; overflow: visible }
 .screw { cursor: pointer }
 .screw .hit { fill: transparent }

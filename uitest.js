@@ -24,5 +24,5 @@ H.play(185); H.tick(2000); chk(H.endTitle() === '¡Se acabó el tiempo!', 'perde
 win(10, true); chk(JSON.parse(H.store['tornillos.p.Ana.days']).length === 1, 'racha diaria');
 chk(JSON.parse(H.store['tornillos.p.Ana.medals']).includes('first'), 'medallas');
 chk(JSON.parse(H.store['tornillos.p.Ana.stats']).screws > 0, 'estadísticas');
-chk(!Object.keys(H.store).some(k => !k.startsWith('tornillos.')), 'no toca otros juegos');
+chk(!Object.keys(H.store).some(k => !(k.startsWith('tornillos.') || k === 'juegos.current')), 'no toca otros juegos');
 console.log(`fallos: ${fails}`); process.exit(fails ? 1 : 0);

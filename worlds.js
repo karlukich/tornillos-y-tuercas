@@ -1,4 +1,4 @@
-// Historia de Tornillos y Tuercas: 10 mundos y un final sin fin. Una sola lista para que nada se desalinee.
+// Historia de El Taller de Tuerqui: 10 mundos y un final sin fin. Una sola lista para que nada se desalinee.
 // news = la regla nueva del mundo (existe en engine.js: MECH_AT), tip = cómo se juega esa regla.
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const HEX = r => range(6, i => `${i ? 'L' : 'M'}${(r * Math.cos(i * Math.PI / 3)).toFixed(1)} ${(r * Math.sin(i * Math.PI / 3)).toFixed(1)}`) + 'Z';
@@ -13,7 +13,7 @@ const shelf = y => `<rect x="20" y="${y}" width="360" height="6" rx="2" fill="#A
 
 const WORLD_DATA = [
   { name: 'El Taller del Abuelo', c: '#C9772E', theme: ['#E8A65A', '#4C8DFF', '#FFF3E0'], news: 'lo básico',
-    intro: 'El abuelo Matías cierra su viejo taller y quiere convertir los muebles en un tiovivo para la feria del pueblo. Tuerqui, su tuerca más charlatana, te pide ayuda. Toca un tornillo que se vea entero para sacarlo: irá a la caja de su color. Si no hay caja, espera en la bandeja. Si la bandeja se llena, se acabó.',
+    intro: 'El abuelo Matías cierra su viejo taller y quiere convertir los muebles en un tiovivo para la feria del pueblo. Tuerqui, su tuerca más charlatana, te pide ayuda. Toca un tornillo que se vea entero para sacarlo: irá a la caja de su color. Si no hay caja, espera en la bandeja. Si la bandeja se llena y no puedes sacar nada más, pierdes.',
     mid: 'El abuelo silba mientras ordena: «Las tablas de arriba primero, que si no, no hay quien llegue a las de abajo».',
     outro: 'El taller queda despejado. Ahora toca el cobertizo del jardín, donde el abuelo guardaba cosas bajo llave.',
     scene: () => floor('color-mix(in srgb, var(--t1) 60%, #6B4430)', '#7A4E2D') + shelf(40) + shelf(84) + range(5, i => `<g transform="translate(${50 + i * 75} ${28}) scale(.9)">${BOXD(['#FF6B6B', '#4C8DFF', '#FCC419', '#51CF66', '#845EF7'][i])}</g>`) + range(4, i => `<g transform="translate(${70 + i * 85} 74)">${PLANK('var(--t1)')}</g>`),
@@ -28,7 +28,7 @@ const WORLD_DATA = [
     decos: [`<rect x="-8" y="-2" width="16" height="13" rx="3" fill="var(--t2)"/><path d="M-5 -2 V-6 a5 5 0 0 1 10 0 V-2" fill="none" stroke="var(--t2)" stroke-width="3"/>`, SCREW('#51CF66'), `<path d="M-14 6 L10 -10 L14 -6 L-10 10Z" fill="#ADB5BD"/><circle cx="12" cy="-8" r="5" fill="none" stroke="#ADB5BD" stroke-width="3"/>`, NUT('#C0C6CF')],
     landmark: ['La caja de herramientas', `<rect x="-20" y="-6" width="40" height="22" rx="3" fill="#E03131"/><path d="M-8 -6 V-12 H8 V-6" fill="none" stroke="#495057" stroke-width="3"/><rect x="-4" y="2" width="8" height="6" fill="var(--t2)"/>`] },
   { name: 'El Invernadero', c: '#15AABF', theme: ['#99E9F2', '#15AABF', '#FFFFFF'], news: 'tablas de cristal',
-    intro: 'Aquí hay tablas de cristal. Dejan ver los tornillos de debajo, pero no se pueden tocar hasta que el cristal caiga.',
+    intro: 'Aquí hay tablas de cristal. Dejan ver los tornillos de debajo, pero no se pueden tocar hasta que saques los tornillos del cristal y se caiga.',
     mid: 'Entre macetas, Tuerqui se mira en un cristal: «¡Qué guapa estoy! Pero ese tornillo de ahí debajo sigue tapado».',
     outro: 'Los cristales quedan apilados con cuidado. Una escalera sube al desván, donde todo está a oscuras.',
     tip: 'Las tablas de cristal dejan ver lo de abajo, pero lo tapan igual.',
@@ -36,10 +36,10 @@ const WORLD_DATA = [
     decos: [`<rect x="-10" y="-14" width="20" height="28" rx="2" fill="#fff" opacity=".6" stroke="#fff"/><path d="M-6 -8 L2 -12" stroke="#fff" stroke-width="2"/>`, SCREW('#22B8CF'), `<path d="M-8 4 h16 l-3 10 h-10z" fill="#C0583B"/><circle cy="-2" r="7" fill="#51CF66"/>`, NUT('#C0C6CF')],
     landmark: ['La gran maceta', `<path d="M-16 0 h32 l-5 18 h-22z" fill="#C0583B"/><circle cy="-10" r="12" fill="#2F9E44"/><circle cx="-4" cy="-14" r="3" fill="#FF8FAB"/>`] },
   { name: 'El Desván', c: '#7950F2', theme: ['#B197FC', '#FFD43B', '#3B2A55'], news: 'tornillos ocultos',
-    intro: 'En el desván hay poca luz: algunos tornillos solo enseñan un interrogante. Descubren su color cuando llenas una caja y ellos están a la vista… o cuando los sacas.',
+    intro: 'En el desván hay poca luz: algunos tornillos solo enseñan un interrogante. Muestran su color al llenar una caja, si no están tapados. También puedes sacarlos a ciegas.',
     mid: 'Tuerqui estornuda por el polvo: «¡Achís! Si no sabes de qué color es, saca primero los que sí conoces».',
     outro: 'En un baúl del desván aparece un cartel antiguo: «Gran Feria del Pueblo». ¡Hay que ir allí!',
-    tip: 'Los tornillos con «?» muestran su color al llenar una caja.',
+    tip: 'Los «?» muestran su color al llenar una caja. También puedes sacarlos a ciegas.',
     scene: () => `<path d="M0 128 L200 20 L400 128Z" fill="color-mix(in srgb, var(--t1) 40%, #3B2A55)"/>` + floor('#6B4430', '#4A2E1E') + `<circle cx="200" cy="70" r="16" fill="var(--t2)" opacity=".8"/><path d="M200 54 V86 M184 70 H216" stroke="#3B2A55" stroke-width="3"/><rect x="60" y="100" width="60" height="28" rx="4" fill="#8B5A2B"/><rect x="280" y="96" width="50" height="32" rx="4" fill="#A0703C"/>`,
     decos: [`<text y="7" text-anchor="middle" font-size="20" font-weight="800" fill="var(--t2)">?</text>`, SCREW('#845EF7'), `<rect x="-14" y="-8" width="28" height="18" rx="3" fill="#8B5A2B"/><path d="M-14 -2 H14" stroke="#6B4430" stroke-width="2"/>`, NUT('#C0C6CF')],
     landmark: ['El baúl', `<rect x="-20" y="-6" width="40" height="24" rx="3" fill="#8B5A2B"/><path d="M-20 -6 a20 10 0 0 1 40 0" fill="#A0703C"/><rect x="-3" y="0" width="6" height="7" fill="var(--t2)"/>`] },
@@ -61,14 +61,14 @@ const WORLD_DATA = [
     landmark: ['El faro del muelle', `<path d="M-8 18 L-5 -14 H5 L8 18Z" fill="#fff"/><path d="M-7 2 H7 M-6 -8 H6" stroke="#E03131" stroke-width="4"/><rect x="-6" y="-20" width="12" height="7" fill="#FCC419"/>`] },
   { name: 'La Estación', c: '#E8590C', theme: ['#FFA94D', '#495057', '#FFF3BF'], news: 'reloj',
     intro: 'El tren sale enseguida: cada nivel tiene una cuenta atrás. Saca todos los tornillos antes de que llegue a cero.',
-    mid: 'El jefe de estación mira su reloj de bolsillo: «Tres minutos y ni uno más». Tuerqui se pone nerviosa.',
+    mid: 'El jefe de estación mira su reloj de bolsillo: «El tren no espera a nadie». Tuerqui se pone nerviosa.',
     outro: 'Con el mástil a bordo, el tren te deja junto a un faro muy alto en lo alto de un acantilado.',
     tip: 'Hay cuenta atrás: termina antes de que llegue a cero.',
     scene: () => floor('color-mix(in srgb, var(--t2) 60%, #868E96)', '#343A40') + `<path d="M0 132 H400 M0 144 H400" stroke="#868E96" stroke-width="3"/><rect x="60" y="70" width="200" height="50" rx="8" fill="var(--t1)"/><rect x="250" y="56" width="70" height="64" rx="8" fill="var(--t1)"/>` + range(4, i => `<circle cx="${90 + i * 60}" cy="124" r="10" fill="#343A40"/>`) + range(3, i => `<rect x="${80 + i * 60}" y="80" width="34" height="20" rx="3" fill="var(--t3)"/>`) + `<circle cx="350" cy="40" r="18" fill="#fff" stroke="var(--t2)" stroke-width="3"/><path d="M350 40 V28 M350 40 L358 46" stroke="var(--t2)" stroke-width="3" stroke-linecap="round"/>`,
     decos: [`<circle r="10" fill="#fff" stroke="var(--t2)" stroke-width="2.5"/><path d="M0 0 V-6 M0 0 L5 3" stroke="var(--t2)" stroke-width="2" stroke-linecap="round"/>`, SCREW('#FF922B'), `<rect x="-14" y="-6" width="28" height="14" rx="3" fill="var(--t1)"/><circle cx="-8" cy="9" r="4" fill="#343A40"/><circle cx="8" cy="9" r="4" fill="#343A40"/>`, NUT('#C0C6CF')],
     landmark: ['El reloj de la estación', `<path d="M0 18 V6" stroke="var(--t2)" stroke-width="3"/><circle cy="-6" r="13" fill="#fff" stroke="var(--t2)" stroke-width="3"/><path d="M0 -6 V-14 M0 -6 L6 -2" stroke="var(--t2)" stroke-width="2.5" stroke-linecap="round"/>`] },
   { name: 'El Faro', c: '#E03131', theme: ['#FF8787', '#74C0FC', '#FFFFFF'], news: 'una sola caja abierta',
-    intro: 'En el faro solo cabe una caja abierta cada vez. Hasta que no la llenes, no llega la siguiente.',
+    intro: 'En el faro solo cabe una caja abierta cada vez. Hasta que no la llenes, no llega la siguiente. La cuenta atrás sigue.',
     mid: 'El farero sube la escalera de caracol contigo: «Aquí arriba se va de uno en uno, como los barcos en la niebla».',
     outro: 'Desde lo alto del faro ves la fábrica de juguetes, donde se montará el tiovivo.',
     tip: 'Solo hay una caja abierta: llénala para que llegue otra.',

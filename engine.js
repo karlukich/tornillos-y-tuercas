@@ -1,4 +1,4 @@
-// Motor de Tornillos y Tuercas: reglas, bot y generador, sin DOM (se prueba con node test.js).
+// Motor de El Taller de Tuerqui: reglas, bot y generador, sin DOM (se prueba con node test.js).
 // Estado: plates = tablas por capas (índice mayor = más arriba), rectángulo de puntos [x0..x1]×[y0..y1], glass = cristal.
 // screws = { x, y, c (color), p (tabla), lock (cajas llenas que necesita), hid (se ve «?»), out }.
 // queue = cajas en orden ({ cols: [1 o 2 colores] }); active = cajas abiertas ({ cols, s: [colores dentro] } o null);
@@ -118,8 +118,14 @@ function levelSpec(l, mode = 'facil') {
     locks: has('lock') ? Math.min(3, 1 + Math.floor(d / 120)) : 0, glass: has('glass'), hidden: has('hidden') ? .3 : 0, duo: has('duo'),
     timer: has('timer'), extras: M.extras, sec: M.sec, world: w, boss };
 }
+// colores del nivel: una ventana de la paleta (en orden salteado) que avanza 3 puestos por nivel o por día,
+// para no ver siempre rojo, naranja y amarillo ni repetir los mismos colores en niveles seguidos
+const HUES = [0, 4, 2, 6, 1, 5, 3, 7];
+function paint(st, seed) { const o = (seed * 3) % 8, m = c => HUES[(o + c) % 8];
+  st.queue.forEach(b => b.cols.forEach((c, i, a) => a[i] = m(c))); // las cajas abiertas comparten estas listas
+  st.screws.forEach(s => s.c = m(s.c)) }
 function makeLevel(l, mode, seed) {
-  const p = levelSpec(l, mode), st = generate(p, seed);
+  const p = levelSpec(l, mode), st = generate(p, seed); paint(st, seed);
   st.spec = p; st.seconds = p.timer ? Math.ceil(st.solution.length * p.sec) + 20 : 0;
   return st;
 }
